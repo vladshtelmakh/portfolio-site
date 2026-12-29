@@ -118,6 +118,17 @@ details ul { padding-top: 8px; }
 .path li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 26px; bottom: 0; width: 2px; background: var(--c2); }
 .path b { display: block; font-size: 20px; line-height: 1.3; }
 
+/* ===== Демо-вітрини ===== */
+.sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.site { display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: var(--c1); color: var(--c2); }
+.site img { display: block; width: 100%; height: auto; aspect-ratio: 5/4; object-fit: cover; }
+.site .body { flex: 1; gap: 14px; padding: 26px; }
+.site h3 { font-size: 21px; overflow-wrap: anywhere; }
+.site .btn { margin-top: auto; }
+.dudych { --c1: #14211d; --c2: #f3efe2; }
+.mirabell { --c1: #3b1830; --c2: #fdf0f3; }
+.frankovs { --c1: #3a1d10; --c2: #fff1e2; }
+
 /* ===== Конструктор заявки ===== */
 .build { background: var(--paper); }
 .grid2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
@@ -151,7 +162,7 @@ footer .btn { justify-self: start; background: var(--sun); border-color: var(--s
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; gap: 44px; padding-block: 36px 56px; }
   .demo { width: min(400px, 100%); margin-inline: auto; }
-  .case, .grid2 { grid-template-columns: 1fr; }
+  .case, .grid2, .sites { grid-template-columns: 1fr; }
   .case:nth-of-type(even) .pic { order: 0; }
   .pic { min-height: 270px; }
   .steps { grid-template-columns: 1fr 1fr; }
@@ -176,6 +187,7 @@ footer .btn { justify-self: start; background: var(--sun); border-color: var(--s
 <nav><div class="wrap">
   <a class="logo" href="#top">Влад</a>
   <a class="opt" href="#projects">Проєкти</a>
+  <a class="opt" href="#sites">Сайти</a>
   <a class="opt" href="#steps">Як працюю</a>
   <a class="btn" href="#build">Зібрати бота</a>
 </div></nav>
@@ -324,6 +336,43 @@ footer .btn { justify-self: start; background: var(--sun); border-color: var(--s
       <div class="row"><a class="btn" href="https://t.me/paid_access291226_bot">Відкрити бота</a><a class="btn line" href="#demo" data-try="stars">Спробувати тут</a></div>
     </div>
   </article>
+</section>
+
+<!-- Демо-вітрини: окремі сторінки в папці demos/ -->
+<section class="wrap sec" id="sites" style="padding-top:24px">
+  <div class="sec-head">
+    <h2>Демо-вітрини (сайти)</h2>
+    <p class="lead">Концепти сайтів для львівських закладів. Це не офіційні сторінки: замовлення та оплати на них не проводяться.</p>
+  </div>
+  <div class="sites">
+    <article class="site dudych">
+      <img src="demos/dudych/assets/ring-halo.svg" alt="Малюнок: каблучка із синім каменем" width="600" height="480" loading="lazy" onerror="this.onerror=null;this.src='demos/dudych/assets/fallback.svg'">
+      <div class="body">
+        <span class="tag">Концепт</span>
+        <h3>Дудич</h3>
+        <p>Ювелір. Каталог із фільтрами, порівняння «до і після» та заявка на виріб чи ремонт.</p>
+        <a class="btn" href="/demos/dudych/">Відкрити вітрину</a>
+      </div>
+    </article>
+    <article class="site mirabell">
+      <img src="demos/mirabell/assets/peonies.svg" alt="Малюнок: букет півоній" width="600" height="480" loading="lazy" onerror="this.onerror=null;this.src='demos/mirabell/assets/fallback.svg'">
+      <div class="body">
+        <span class="tag">Концепт</span>
+        <h3>Mirabell_Floral_Studio</h3>
+        <p>Магазин квітів. Підбір букета за приводом і бюджетом та форма доставки з листівкою.</p>
+        <a class="btn" href="/demos/mirabell/">Відкрити вітрину</a>
+      </div>
+    </article>
+    <article class="site frankovs">
+      <img src="demos/frankovs/assets/cake-3.svg" alt="Малюнок: триярусний торт" width="600" height="480" loading="lazy" onerror="this.onerror=null;this.src='demos/frankovs/assets/fallback.svg'">
+      <div class="body">
+        <span class="tag">Концепт</span>
+        <h3>Frankov's tasty</h3>
+        <p>Кондитерська. Каталог начинок, підказка ваги за кількістю гостей і бриф на торт.</p>
+        <a class="btn" href="/demos/frankovs/">Відкрити вітрину</a>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section class="build sec" id="build"><div class="wrap">

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Дудич: демо-вітрина (концепт)</title>
+<meta name="description" content="Концепт сайту, не офіційна сторінка закладу. Замовлення та оплати не проводяться.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314211d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e9b949'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/demo.css">
+<style>
+:root { --c1: #14211d; --c2: #f3efe2; --accent: #e9b949; }
+.cmp { position: relative; max-width: 760px; border-radius: 28px; overflow: hidden; background: var(--c1); }
+.cmp img { width: 100%; height: auto; }
+.cmp .top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
+.cmp::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+.cmp b { position: absolute; top: 16px; padding: 3px 12px; border-radius: 9px; background: #fff; color: var(--ink); font-size: 15px; }
+.cmp b:first-of-type { left: 16px; } .cmp b:last-of-type { right: 16px; }
+.range { display: block; width: 100%; max-width: 760px; min-height: 44px; margin-top: 10px; accent-color: var(--green); }
+.picked { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 16px; border-radius: 14px; background: var(--bg); }
+.picked button { min-height: 40px; border: 0; background: none; color: var(--green); font-weight: 700; text-decoration: underline; }
+</style>
+</head>
+<body id="top">
+<div class="head">
+  <div class="notice">Демо-вітрина / концепт — замовлення та оплати не проводяться</div>
+  <nav><div class="wrap">
+    <a class="logo" href="#top">Дудич</a>
+    <a class="opt" href="#catalog">Каталог</a>
+    <a class="opt" href="#compare">До / Після</a>
+    <a class="opt" href="#steps">Як працюємо</a>
+    <a class="btn" href="#request">Скласти заявку</a>
+  </div></nav>
+</div>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>Прикраси й ремонт, які <mark>легко обрати</mark> ще до візиту</h1>
+    <p class="lead">Концепт сайту для ювеліра: каталог з фільтрами, приклад «до і після» та заявка, з якої одразу зрозуміло, що потрібно.</p>
+    <div class="row"><a class="btn" href="#request">Скласти заявку</a><a class="btn line" href="#catalog">Дивитися каталог</a></div>
+    <dl class="facts">
+      <div><dt>Адреса</dt><dd>вул. Щирецька, 36, Львів</dd></div>
+      <div><dt>Оцінка в Google станом на 29.12.2026</dt><dd>5.0</dd></div>
+    </dl>
+  </div>
+  <img src="assets/ring-halo.svg" alt="Малюнок: срібляста каблучка із синім каменем" width="600" height="480" onerror="this.onerror=null;this.src='assets/fallback.svg'">
+</div></header>
+
+<main>
+<noscript><div class="wrap sec"><p class="lead">Каталог і форма працюють з увімкненим JavaScript.</p></div></noscript>
+
+<section class="wrap sec" id="catalog">
+  <div class="sec-head"><h2>Каталог</h2><p class="lead">Вироби, матеріали й ціни вигадані для прикладу. Замість малюнків будуть фото справжніх робіт.</p></div>
+  <div class="filter" id="f" role="group" aria-label="Тип виробу"></div>
+  <p class="count" id="count" role="status"></p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="white sec" id="compare"><div class="wrap">
+  <div class="sec-head"><h2>До / Після</h2><p class="lead">Потягніть повзунок. Це малюнок для прикладу, а не робота майстерні: сюди стануть справжні фото чистки й реставрації.</p></div>
+  <div class="cmp" id="cmp">
+    <img src="assets/after.svg" alt="Малюнок: каблучка після чистки, метал блищить" width="600" height="480" onerror="this.onerror=null;this.src='assets/fallback.svg'">
+    <img class="top" src="assets/before.svg" alt="Малюнок: та сама каблучка до чистки, метал потьмянів" width="600" height="480" onerror="this.onerror=null;this.src='assets/fallback.svg'">
+    <b>До</b><b>Після</b>
+  </div>
+  <input class="range" id="x" type="range" min="0" max="100" value="50" aria-label="Порівняти до і після">
+</div></section>
+
+<section class="wrap sec" id="trust">
+  <div class="sec-head"><h2>Чому довіряють</h2><p class="lead">Оцінка 5.0 у Google станом на 29.12.2026. Решту цього блоку заповнить власник справжніми даними.</p></div>
+  <div class="three">
+    <div><h3>Матеріали</h3><p>Місце для інформації про проби металу й походження каменів.</p></div>
+    <div><h3>Гарантія</h3><p>Місце для умов: на що вона діє і як довго.</p></div>
+    <div><h3>Майстер</h3><p>Місце для фото майстра, досвіду та справжніх робіт.</p></div>
+  </div>
+</section>
+
+<section class="white sec" id="request"><div class="wrap">
+  <div class="sec-head"><h2>Складіть заявку</h2><p class="lead">Оберіть потрібне, а сторінка збере текст для Telegram. Це демо, тож не вводьте справжні особисті дані.</p></div>
+  <div class="grid2">
+    <form id="brief">
+      <div class="picked field" id="picked" hidden><span id="pname"></span><button type="button" id="unpick">Прибрати</button></div>
+      <fieldset><legend>Що потрібно?</legend><div class="chips" id="type"></div></fieldset>
+      <fieldset><legend>Який метал?</legend><div class="chips" id="metal"></div></fieldset>
+      <fieldset><legend>Орієнтовний бюджет</legend><div class="chips" id="budget"></div></fieldset>
+      <label class="lbl" for="note">Деталі</label>
+      <textarea id="note" name="note" maxlength="600" placeholder="Наприклад: розмір 17, хочу зменшити на пів розміру"></textarea></form>
+    <div class="preview">
+      <div class="msg" id="out"></div>
+      <div class="row"><a class="btn" id="send" href="https://t.me/NEMO_Frag" target="_blank" rel="noopener">Відкрити в Telegram</a><button type="button" class="btn line" id="copy">Скопіювати</button></div>
+      <p class="status" id="st" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap sec" id="steps">
+  <div class="sec-head"><h2>Як працюємо</h2><p class="lead">Так виглядав би шлях клієнта на справжньому сайті.</p></div>
+  <ol class="steps"><li><b>Заявка</b><span>Клієнт обирає виріб або описує поломку.</span></li><li><b>Оцінка</b><span>Майстер відповідає з ціною та строком.</span></li><li><b>Робота</b><span>Клієнт приносить виріб або погоджує ескіз.</span></li><li><b>Готово</b><span>Клієнт забирає прикрасу в майстерні.</span></li></ol>
+</section>
+
+<section class="white sec" id="place"><div class="wrap">
+  <div class="sec-head"><h2>Де знайти</h2><p class="lead">вул. Щирецька, 36, Львів. Графік роботи й контакти додасть власник.</p></div>
+  <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB.%20%D0%A9%D0%B8%D1%80%D0%B5%D1%86%D1%8C%D0%BA%D0%B0%2C%2036%2C%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2" target="_blank" rel="noopener">Відкрити на карті</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2>Це концепт, а не офіційний сайт</h2>
+  <p>Сторінку зробив Влад, щоб показати, яким може бути сайт закладу. Товари, ціни, умови й малюнки тут лише для прикладу. Якщо ви власник і не хочете її тут бачити, напишіть, і ми видалимо на перше прохання.</p>
+  <div class="row"><a class="btn" href="https://t.me/NEMO_Frag" target="_blank" rel="noopener">Написати @NEMO_Frag</a><a class="btn line" href="../../#sites">Інші демо</a></div>
+</div></footer>
+<script src="../_shared/demo.js"></script>
+<script>
+const ITEMS = [ // приклади, не справжні товари
+  ['Каблучки', 'ring-solitaire', 'Каблучка з одним каменем', 'жовте золото', 'прозорий камінь', 18500],
+  ['Каблучки', 'ring-halo', 'Каблучка із синім каменем', 'біле золото', 'синій камінь і дрібна обсипка', 24900],
+  ['Каблучки', 'rings-pair', 'Пара обручок', 'рожеве золото', 'три дрібні камені в одній', 21000],
+  ['Сережки', 'earrings-emerald', 'Сережки-краплі', 'жовте золото', 'зелений камінь', 16800],
+  ['Сережки', 'earrings-pearl', 'Сережки з перлами', 'рожеве золото', 'перли', 9400],
+  ['Підвіски', 'pendant-leaf', 'Підвіска з гілочкою', 'жовте золото', 'без вставки, гравіювання', 8200],
+  ['Підвіски', 'pendant-ruby', 'Підвіска з червоним каменем', 'срібло', 'червоний камінь і обсипка', 5600],
+  ['Ремонт', 'repair-size', 'Зміна розміру каблучки', 'золото або срібло', 'за потреби перевірка кріплень', 600],
+  ['Ремонт', 'repair-stone', 'Закріплення каменя', 'золото або срібло', 'ваш камінь або підбір', 750],
+  ['Ремонт', 'repair-chain', 'Ремонт ланцюжка', 'золото або срібло', 'без вставки', 400],
+];
+const ONE = { 'Каблучки': 'Каблучка', 'Сережки': 'Сережки', 'Підвіски': 'Підвіска', 'Ремонт': 'Ремонт' };
+let picked = null;
+function show(cat) {
+  const list = ITEMS.filter(i => cat === 'Усі' || i[0] === cat);
+  $('count').textContent = 'Показано прикладів: ' + list.length;
+  $('cards').replaceChildren(...list.map(i => el('article', { className: 'card' }, pic(i[1], 'Малюнок: ' + i[2].toLowerCase()),
+    el('div', { className: 'in' }, el('h3', { textContent: i[2] }), rows([['Метал', i[3]], [i[0] === 'Ремонт' ? 'Деталі' : 'Вставка', i[4]]]),
+      el('p', { className: 'price' }, el('small', { textContent: 'Приклад ціни' }), 'від ' + money(i[5])),
+      el('button', { type: 'button', className: 'btn', textContent: 'Запитати', ariaLabel: 'Запитати: ' + i[2], onclick() {
+        picked = i[2]; document.querySelector(`[name=type][value="${ONE[i[0]]}"]`).checked = true; upd(); toForm(); } })))));
+}
+filter($('f'), ['Усі', 'Каблучки', 'Сережки', 'Підвіски', 'Ремонт'].map(x => [x, x]), show); show('Усі');
+$('x').oninput = e => $('cmp').style.setProperty('--x', e.target.value + '%');
+chips($('type'), 'type', ['Каблучка', 'Сережки', 'Підвіска', 'Ремонт', 'Інше']);
+chips($('metal'), 'metal', ['Жовте золото', 'Біле золото', 'Рожеве золото', 'Срібло', 'Ще не знаю']);
+chips($('budget'), 'budget', ['до 5 000 грн', '5 000–15 000 грн', '15 000+ грн', 'Порадьте']);
+const upd = brief('Дудич', () => {
+  const f = new FormData($('brief')), lines = [], missing = [];
+  $('picked').hidden = !picked; $('pname').textContent = picked ? 'Обрано: ' + picked : '';
+  if (picked) lines.push('Зацікавило: ' + picked);
+  for (const [k, l, m] of [['type', 'Потрібно', 'що потрібно'], ['metal', 'Метал', 'метал'], ['budget', 'Бюджет', 'бюджет'], ['note', 'Деталі', 'деталі']]) {
+    const v = (f.get(k) || '').trim(); v ? lines.push(l + ': ' + v) : missing.push(m);
+  }
+  return { lines, missing };
+});
+$('unpick').onclick = () => { picked = null; upd(); };
+</script>
+</body>
+</html>
