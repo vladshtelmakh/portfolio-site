@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Влад · Telegram-боти для малого бізнесу</title>
+<meta name="description" content="Роблю Telegram-ботів для малого бізнесу: замовлення, запис на час, збір заявок, платна підписка. Спробуйте чотири боти просто на сторінці.">
+<meta property="og:title" content="Влад · Telegram-боти для малого бізнесу">
+<meta property="og:description" content="Спробуйте чотири боти просто на сторінці.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6h24v16H14l-7 6v-6H4z' fill='%230b6b46'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Кольори. Змінюйте тут, і вони зміняться всюди ===== */
+:root {
+  --bg: #e9efe6;       /* фон сторінки */
+  --paper: #ffffff;    /* білі блоки */
+  --ink: #12231b;      /* основний текст */
+  --muted: #4b5d53;    /* другорядний текст */
+  --line: #c5d1c4;     /* лінії */
+  --green: #0b6b46;    /* кнопки та акценти */
+  --mine: #d3f3b5;     /* повідомлення клієнта */
+  --sun: #ffcc33;      /* яскравий акцент */
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Onest, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: Unbounded, Onest, sans-serif; font-weight: 700; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(31px, 4.5vw, 58px); letter-spacing: -.02em; }
+h2 { font-size: clamp(26px, 3.4vw, 42px); letter-spacing: -.01em; }
+h3 { font-size: clamp(21px, 2.3vw, 29px); }
+p { margin: 0; max-width: 60ch; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.lead { font-size: 19px; color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 22px; border: 2px solid var(--green); border-radius: 14px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.line { background: transparent; color: inherit; border-color: currentColor; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ===== Меню ===== */
+nav { position: sticky; top: 0; z-index: 9; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+nav a { text-decoration: none; font-weight: 500; }
+nav .logo { font: 700 18px Unbounded, sans-serif; margin-right: auto; }
+nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 5px; }
+nav .btn { min-height: 44px; }
+
+/* ===== Перший екран ===== */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; align-items: center; padding-block: 56px 80px; }
+.hero-text { display: grid; gap: 26px; }
+.hero mark { background: var(--mine); color: inherit; padding: 0 .16em; border-radius: .24em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* ===== Телефон з демо ===== */
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+.tabs button { min-height: 44px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-size: 14px; font-weight: 700; }
+.tabs button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.phone { display: flex; flex-direction: column; height: 580px; border: 9px solid var(--ink); border-radius: 38px; overflow: hidden; background: #cfe0c8; box-shadow: 0 26px 50px -22px rgba(18, 35, 27, .55); }
+.top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--paper); }
+.ava { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--sun); font-size: 20px; }
+.top b { display: block; line-height: 1.25; font-size: 15px; }
+.top small { color: var(--muted); font-size: 13px; }
+.top button { margin-left: auto; min-height: 40px; border: 0; background: none; color: var(--green); font-weight: 700; font-size: 14px; }
+.log { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 14px 12px; font-size: 15px; line-height: 1.42; }
+.log > :first-child { margin-top: auto; }
+.msg { align-self: flex-start; max-width: 88%; padding: 8px 12px; border-radius: 16px 16px 16px 4px; background: var(--paper); white-space: pre-line; overflow-wrap: anywhere; animation: pop .22s ease-out; }
+.msg.me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--mine); }
+.msg.owner { align-self: stretch; max-width: none; border-radius: 14px; background: var(--ink); color: #fff; }
+.msg.owner b { display: block; color: var(--sun); font-size: 13px; }
+.keys { display: grid; grid-template-columns: repeat(var(--c, 1), 1fr); gap: 5px; animation: pop .22s ease-out; }
+.keys button { min-height: 42px; padding: 6px 8px; border: 0; border-radius: 10px; background: #44705a; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.25; }
+.keys button:hover { background: #315743; }
+.keys button.on { background: var(--sun); color: var(--ink); }
+.type { display: flex; gap: 8px; padding: 9px; background: var(--paper); }
+.type input { flex: 1; min-height: 42px; padding: 0 14px; border: 1px solid var(--line); border-radius: 21px; background: #fff; font-size: 16px; }
+.type input:disabled { background: #eef1ed; }
+.type button { width: 44px; border: 0; border-radius: 50%; background: var(--green); color: #fff; font-size: 18px; }
+.type button:disabled { opacity: .35; cursor: default; }
+.hint { margin: 12px auto 0; text-align: center; font-size: 14px; color: var(--muted); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+
+/* ===== Проєкти ===== */
+.sec { padding-block: 88px; }
+.sec-head { display: grid; gap: 14px; margin-bottom: 40px; }
+.case { display: grid; grid-template-columns: 1fr 1fr; border-radius: 30px; overflow: hidden; margin-bottom: 28px; background: var(--c1); color: var(--c2); }
+.case:nth-of-type(even) .pic { order: 2; }
+.pic { position: relative; min-height: 440px; }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.body { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: clamp(26px, 4vw, 52px); }
+.tag { font-size: 15px; font-weight: 700; padding: 3px 12px; border: 1.5px solid currentColor; border-radius: 9px; }
+.body ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+.body .btn { background: var(--c2); border-color: var(--c2); color: var(--c1); }
+.body .btn.line { background: none; color: var(--c2); }
+summary { cursor: pointer; font-weight: 700; padding-block: 6px; text-decoration: underline; text-underline-offset: 5px; }
+details ul { padding-top: 8px; }
+.stack { font-size: 15px; opacity: .85; }
+.kava { --c1: #2e1a10; --c2: #fbeedd; }
+.barber { --c1: #17324d; --c2: #eaf3fb; }
+.acro { --c1: #7e1a1f; --c2: #fff0ee; }
+.stars { --c1: #ffcc33; --c2: #2b2000; }
+
+/* Графік майстрів і шлях підписки: малюнки замість фото */
+.draw { display: grid; align-content: center; padding: clamp(24px, 4vw, 48px); }
+.day { display: grid; grid-template-columns: 56px 1fr 1fr; grid-template-rows: 32px repeat(10, 34px); gap: 0 10px; font-size: 14px; }
+.day b { text-align: center; }
+.day i { grid-column: 1; font-style: normal; opacity: .8; margin-top: -10px; }
+.day span { display: grid; place-items: center; margin-bottom: 4px; border-radius: 9px; background: #2f5a82; text-align: center; line-height: 1.2; }
+.day .busy { background: var(--sun); color: #2b2000; font-weight: 700; }
+.day .off { background: repeating-linear-gradient(45deg, #24425f 0 6px, #1c3852 6px 12px); }
+.path { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.path li { position: relative; padding: 0 0 26px 48px; }
+.path li::before { content: ""; position: absolute; left: 6px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--c2); }
+.path li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 26px; bottom: 0; width: 2px; background: var(--c2); }
+.path b { display: block; font-size: 20px; line-height: 1.3; }
+
+/* ===== Конструктор заявки ===== */
+.build { background: var(--paper); }
+.grid2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
+fieldset { border: 0; margin: 0 0 28px; padding: 0; }
+legend, .lbl { display: block; padding: 0; margin-bottom: 12px; font-weight: 700; font-size: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.chips label { position: relative; }
+.chips input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.chips span { display: flex; align-items: center; min-height: 46px; padding: 6px 16px; border: 1.5px solid var(--line); border-radius: 13px; }
+.chips input:hover + span { border-color: var(--green); }
+.chips input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+.chips input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+textarea { width: 100%; min-height: 110px; padding: 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; resize: vertical; }
+.preview { position: sticky; top: 96px; display: grid; gap: 16px; padding: 22px; border-radius: 26px; background: #cfe0c8; }
+.preview .msg { max-width: 100%; animation: none; }
+.preview .row .btn { flex: 1 1 170px; }
+.status { min-height: 24px; font-size: 15px; }
+
+/* ===== Етапи та контакти ===== */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: n; }
+.steps li { counter-increment: n; padding-top: 16px; border-top: 3px solid var(--ink); }
+.steps b { display: block; font-size: 20px; }
+.steps b::before { content: counter(n) ". "; }
+.steps span { color: var(--muted); }
+footer { background: var(--ink); color: #fff; padding-block: 72px 40px; }
+footer .wrap { display: grid; gap: 30px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 14px 36px; font-size: 18px; }
+footer .links a { padding-block: 6px; text-underline-offset: 5px; overflow-wrap: anywhere; }
+footer .btn { justify-self: start; background: var(--sun); border-color: var(--sun); color: var(--ink); }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 44px; padding-block: 36px 56px; }
+  .demo { width: min(400px, 100%); margin-inline: auto; }
+  .case, .grid2 { grid-template-columns: 1fr; }
+  .case:nth-of-type(even) .pic { order: 0; }
+  .pic { min-height: 270px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .sec { padding-block: 60px; }
+  .preview { position: static; }
+}
+@media (max-width: 620px) {
+  .wrap { width: min(1200px, 100% - 32px); }
+  nav .wrap { gap: 16px; }
+  nav a.opt { display: none; }
+  .steps { grid-template-columns: 1fr; }
+  .phone { height: 540px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">Влад</a>
+  <a class="opt" href="#projects">Проєкти</a>
+  <a class="opt" href="#steps">Як працюю</a>
+  <a class="btn" href="#build">Зібрати бота</a>
+</div></nav>
+
+<header class="wrap hero" id="top">
+  <div class="hero-text">
+    <h1>Telegram-боти, які <mark>приймають замовлення</mark> за вас</h1>
+    <p class="lead">Мене звати Влад. Я роблю ботів для малого бізнесу: замовлення для кав'ярні, запис у барбершоп, заявки для спортивної школи, платна підписка на канал.</p>
+    <div class="row">
+      <a class="btn" href="#build">Зібрати свого бота</a>
+      <a class="btn line" href="#projects">Подивитися проєкти</a>
+    </div>
+  </div>
+
+  <div class="demo" id="demo">
+    <div class="tabs" role="group" aria-label="Оберіть бота для демо">
+      <button type="button" data-bot="kava">Кава</button>
+      <button type="button" data-bot="barber">Барбер</button>
+      <button type="button" data-bot="acro">Школа</button>
+      <button type="button" data-bot="stars">Підписка</button>
+    </div>
+    <div class="phone">
+      <div class="top"><div class="ava" id="ava" aria-hidden="true"></div><div><b id="bname"></b><small>бот</small></div><button type="button" id="again">Спочатку</button></div>
+      <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Чат з ботом"><noscript><div class="msg">Щоб спробувати бота тут, увімкніть JavaScript. Або відкрийте його в Telegram за кнопками нижче.</div></noscript></div>
+      <form class="type" id="type"><input id="inp" aria-label="Повідомлення" autocomplete="off" maxlength="60" disabled><button aria-label="Надіслати" disabled>➤</button></form>
+    </div>
+    <p class="hint">Натискайте кнопки в чаті. Це скорочене демо: нічого не надсилається і не оплачується.</p>
+  </div>
+</header>
+
+<main>
+<section class="wrap sec" id="projects" style="padding-top:24px">
+  <div class="sec-head">
+    <h2>Чотири боти, які вже працюють</h2>
+    <p class="lead">Кожного можна спробувати тут або відкрити в Telegram.</p>
+  </div>
+
+  <!-- Проєкт 1 -->
+  <article class="case kava">
+    <div class="pic"><img src="img/kava.jpg" alt="Полиці з кавою біля цегляної стіни кав'ярні" loading="lazy"></div>
+    <div class="body">
+      <span class="tag">Демо-проєкт</span>
+      <h3>Кав'ярня «Львівська Кава»</h3>
+      <p>Гість замовляє каву з телефона й одразу бачить, коли вона буде готова. Власник отримує замовлення в Telegram.</p>
+      <ul>
+        <li>Меню, кошик і підсумок у гривнях</li>
+        <li>Час готовності з урахуванням черги</li>
+        <li>Миттєве сповіщення власнику</li>
+      </ul>
+      <details><summary>Усі функції</summary><ul>
+        <li>Оформлення замовлення з іменем клієнта</li>
+        <li>Номер замовлення, який рахується за тиждень</li>
+        <li>Історія останніх замовлень для клієнта</li>
+        <li>Статистика, доступна лише власнику</li>
+        <li>Адреса з Google Maps та Apple Maps</li>
+        <li>Прибирання службових повідомлень у чаті</li>
+      </ul></details>
+      <p class="stack">Python, aiogram 3, SQLite</p>
+      <div class="row"><a class="btn" href="https://t.me/lviv_kava_bot">Відкрити бота</a><a class="btn line" href="#demo" data-try="kava">Спробувати тут</a><a class="btn line" href="https://github.com/vladshtelmakh/lviv-kava-bot">Код</a></div>
+    </div>
+  </article>
+
+  <!-- Проєкт 2 -->
+  <article class="case barber">
+    <div class="pic draw" role="img" aria-label="Приклад графіка двох майстрів на день із записами та перервою">
+      <div class="day" aria-hidden="true">
+        <b style="grid-area:1/2">Олег</b><b style="grid-area:1/3">Денис</b>
+        <i style="grid-row:2">10:00</i><i style="grid-row:4">12:00</i><i style="grid-row:6">14:00</i><i style="grid-row:8">16:00</i><i style="grid-row:10">18:00</i>
+        <span style="grid-area:2/2/3/3">вільно</span><span class="busy" style="grid-area:3/2/4/3">Стрижка</span><span style="grid-area:4/2/6/3">вільно</span><span class="off" style="grid-area:6/2/7/3">перерва</span><span style="grid-area:7/2/9/3">вільно</span><span class="busy" style="grid-area:9/2/11/3">Стрижка + борода</span><span style="grid-area:11/2/12/3">вільно</span>
+        <span class="off" style="grid-area:2/3/4/4">не працює</span><span class="busy" style="grid-area:4/3/5/4">Борода</span><span style="grid-area:5/3/8/4">вільно</span><span class="busy" style="grid-area:8/3/9/4">Стрижка</span><span style="grid-area:9/3/12/4">вільно</span>
+      </div>
+    </div>
+    <div class="body">
+      <span class="tag">Демо-проєкт</span>
+      <h3>Барбершоп «Barber Lab»</h3>
+      <p>Клієнт сам записується на вільний час, без дзвінків. Двоє людей не можуть зайняти один і той самий час.</p>
+      <ul>
+        <li>Вибір послуги, майстра, дати й часу</li>
+        <li>Нагадування перед візитом</li>
+        <li>Адмін-панель з розкладом і графіком майстрів</li>
+      </ul>
+      <details><summary>Усі функції</summary><ul>
+        <li>Варіант «Будь-який вільний» майстер</li>
+        <li>Перенесення, скасування й повтор запису</li>
+        <li>Перерви, свої години та копіювання графіка</li>
+        <li>Попередження, якщо новий графік зачіпає записи</li>
+        <li>Після 3 неявок бот блокує запис клієнту</li>
+        <li>Сповіщення про нові записи й експорт у файл</li>
+      </ul></details>
+      <p class="stack">Python, aiogram 3, SQLAlchemy, APScheduler</p>
+      <div class="row"><a class="btn" href="https://t.me/lviv_barbers_bot">Відкрити бота</a><a class="btn line" href="#demo" data-try="barber">Спробувати тут</a></div>
+    </div>
+  </article>
+
+  <!-- Проєкт 3 -->
+  <article class="case acro">
+    <div class="pic"><img src="img/acro.jpg" alt="Зал для акробатики з червоним килимом" loading="lazy"></div>
+    <div class="body">
+      <span class="tag">Демо-версія</span>
+      <h3>Школа акробатики Acro Academy</h3>
+      <p>Людина залишає заявку на тренування для себе або дитини. Менеджер одразу отримує повну анкету в Telegram.</p>
+      <ul>
+        <li>Покрокова анкета з кнопкою «Назад»</li>
+        <li>Вибір днів, часу, формату й тренера</li>
+        <li>Готова заявка менеджеру</li>
+      </ul>
+      <details><summary>Усі функції</summary><ul>
+        <li>Вік, спортивний досвід, рівень і мета</li>
+        <li>Телефон однією кнопкою або текстом, з перевіркою</li>
+        <li>Підсумок заявки перед підтвердженням</li>
+        <li>Галерея тренерів з фото</li>
+        <li>Фото залу, адреса й карти</li>
+        <li>Посилання на соцмережі</li>
+      </ul></details>
+      <p class="stack">Python, aiogram 3, SQLite</p>
+      <div class="row"><a class="btn" href="https://t.me/acro_academy_bot">Відкрити бота</a><a class="btn line" href="#demo" data-try="acro">Спробувати тут</a></div>
+    </div>
+  </article>
+
+  <!-- Проєкт 4 -->
+  <article class="case stars">
+    <div class="pic draw">
+      <ol class="path">
+        <li><b>Оплата зірками</b>прямо в Telegram</li>
+        <li><b>Одноразове посилання</b>бот пускає в закритий канал</li>
+        <li><b>Нагадування</b>за 3 дні та за 1 день до кінця</li>
+        <li><b>Термін минув</b>бот сам прибирає з каналу</li>
+      </ol>
+    </div>
+    <div class="body">
+      <span class="tag">Демо-проєкт</span>
+      <h3>Платна підписка на закритий канал</h3>
+      <p>Бот сам продає доступ за Telegram Stars, пускає після оплати й стежить за терміном підписки.</p>
+      <ul>
+        <li>Тарифи, промокоди й історія оплат</li>
+        <li>Автоматичне видалення після кінця терміну</li>
+        <li>Адмін-панель зі статистикою та цінами</li>
+      </ul>
+      <details><summary>Усі функції</summary><ul>
+        <li>Перевірка на вході: без підписки бот прибирає</li>
+        <li>Пошук користувача й додавання днів</li>
+        <li>Повернення оплати</li>
+        <li>Захист від подвійного зарахування оплати</li>
+      </ul></details>
+      <p class="stack">Python, aiogram 3, Telegram Stars, SQLAlchemy</p>
+      <div class="row"><a class="btn" href="https://t.me/paid_access291226_bot">Відкрити бота</a><a class="btn line" href="#demo" data-try="stars">Спробувати тут</a></div>
+    </div>
+  </article>
+</section>
+
+<section class="build sec" id="build"><div class="wrap">
+  <div class="sec-head">
+    <h2>Зберіть свого бота</h2>
+    <p class="lead">Оберіть, що вам потрібно. Сайт складе повідомлення, а ви надішлете його мені в Telegram.</p>
+  </div>
+  <div class="grid2">
+    <form id="brief">
+      <fieldset><legend>Який у вас бізнес?</legend><div class="chips" id="biz"></div></fieldset>
+      <fieldset><legend>Що має вміти бот?</legend><div class="chips" id="fun"></div></fieldset>
+      <label class="lbl" for="note">Що ще важливо?</label>
+      <textarea id="note" maxlength="600" placeholder="Наприклад: два майстри, працюємо без вихідних"></textarea>
+    </form>
+    <div class="preview">
+      <div class="msg me" id="out"></div>
+      <div class="row"><a class="btn" id="send" href="https://t.me/NEMO_Frag" target="_blank" rel="noopener">Відкрити в Telegram</a><button type="button" class="btn line" id="copy">Скопіювати</button></div>
+      <p class="status" id="st" role="status">Сайт не зберігає те, що ви обрали.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap sec" id="steps">
+  <div class="sec-head"><h2>Як ми працюємо</h2></div>
+  <ol class="steps">
+    <li><b>Обговорення</b><span>Розповідаєте про свій бізнес і що має робити бот.</span></li>
+    <li><b>Демо</b><span>Показую робочий варіант, ви пробуєте його самі.</span></li>
+    <li><b>Доопрацювання</b><span>Вношу правки за вашими побажаннями.</span></li>
+    <li><b>Запуск</b><span>Бот починає працювати з вашими клієнтами.</span></li>
+  </ol>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Обговоримо вашого бота?</h2>
+  <a class="btn" href="https://t.me/NEMO_Frag">Написати в Telegram</a>
+  <div class="links">
+    <a href="https://t.me/NEMO_Frag">@NEMO_Frag</a>
+    <a href="mailto:vlad.shtelmakh@gmail.com">vlad.shtelmakh@gmail.com</a>
+    <a href="https://github.com/vladshtelmakh">github.com/vladshtelmakh</a>
+  </div>
+</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const log = $('log'), inp = $('inp'), sendBtn = $('type').querySelector('button');
+let onText = null;
+
+/* ---------- Рушій чату ---------- */
+const toEnd = () => { log.scrollTop = log.scrollHeight; };
+function say(text, cls = '') {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  if (cls === 'owner') { const b = document.createElement('b'); b.textContent = 'Це повідомлення отримує власник'; d.append(b); }
+  d.append(text);
+  log.append(d); toEnd();
+}
+// keys: [[напис, дія, увімкнено?], ...]; stay = кнопки лишаються після натискання
+function keys(list, cols = 1, stay = false) {
+  const k = document.createElement('div');
+  k.className = 'keys'; k.style.setProperty('--c', cols);
+  for (const [label, fn, on] of list) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; if (on) b.className = 'on';
+    b.onclick = () => {
+      const focused = document.activeElement === b;
+      k.remove();
+      if (!stay) say(label, 'me');
+      fn();
+      if (focused && inp.disabled) { const n = log.querySelector('.keys button'); if (n) n.focus({ preventScroll: true }); }
+    };
+    k.append(b);
+  }
+  log.append(k); toEnd();
+}
+function ask(hint, fn) {
+  onText = fn; inp.disabled = sendBtn.disabled = false; inp.placeholder = hint; inp.focus({ preventScroll: true });
+}
+function lock() { onText = null; inp.disabled = sendBtn.disabled = true; inp.value = ''; inp.placeholder = 'Натисніть кнопку в чаті'; }
+$('type').onsubmit = e => {
+  e.preventDefault();
+  const t = inp.value.trim(); if (!t || !onText) return;
+  if (t.length < 2) { inp.value = ''; inp.placeholder = "Ім'я від 2 символів"; return; }
+  const f = onText; lock(); say(t, 'me'); f(t);
+};
+const p2 = n => String(n).padStart(2, '0');
+const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+const dm = d => p2(d.getDate()) + '.' + p2(d.getMonth() + 1);
+const again = () => keys([['Почати спочатку', () => start(now)]]);
+
+/* ---------- Кав'ярня: меню, ціни й розрахунок часу як у боті ---------- */
+const MENU = { latte: ['☕ Лате', 85, 3], cappuccino: ['☕ Капучино', 80, 3], espresso: ['☕ Еспресо', 50, 3], americano: ['☕ Американо', 55, 3], croissant: ['🥐 Круасан', 60, 1], cheesecake: ['🍰 Чізкейк', 95, 1], tiramisu: ['🍮 Тірамісу', 110, 1] };
+function kava() {
+  const cart = {};
+  const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+  const sum = () => Object.entries(cart).map(([k, q]) => `${MENU[k][0]} × ${q} = ${MENU[k][1] * q} грн`).join('\n') + `\n\nРазом: ${Object.entries(cart).reduce((a, [k, q]) => a + MENU[k][1] * q, 0)} грн`;
+  const cartKey = () => [`🛒 Кошик (${count()})`, showCart];
+  const cats = () => keys([['☕ Напої', () => items(['latte', 'cappuccino', 'espresso', 'americano'])], ['🥐 Десерти', () => items(['croissant', 'cheesecake', 'tiramisu'])], cartKey()]);
+  function items(ids) { say('Натисніть, щоб додати в кошик:'); list(ids); }
+  function list(ids) {
+    keys([...ids.map(k => [`${MENU[k][0]} — ${MENU[k][1]} грн${cart[k] ? ' · ' + cart[k] : ''}`, () => { cart[k] = (cart[k] || 0) + 1; list(ids); }, !!cart[k]]), ['⬅️ Категорії', cats], cartKey()], 1, true);
+  }
+  function showCart() {
+    if (!count()) { say('Кошик порожній. Оберіть щось у меню:'); return cats(); }
+    say('🛒 Ваш кошик:\n\n' + sum());
+    keys([['✅ Оформити', name], ['⬅️ Меню', cats]], 2);
+  }
+  function name() {
+    say("Вкажіть, будь ласка, ваше ім'я:");
+    ask("Ваше ім'я", n => {
+      const m = Math.ceil((3 + Object.entries(cart).reduce((a, [k, q]) => a + MENU[k][2] * q, 0)) / 5) * 5;
+      const t = new Date(Date.now() + m * 6e4), at = p2(t.getHours()) + ':' + p2(t.getMinutes());
+      say(`Дякуємо, ${n}! Замовлення №1:\n\n${sum()}\n\n⏱ Орієнтовно буде готове близько ${at} (~${m} хв)\nЧекаємо на вас ☕`);
+      say(`🔔 Нове замовлення №1\n${sum()}\nКлієнт: ${n}\n⏱ Готовність: близько ${at}`, 'owner');
+      again();
+    });
+  }
+  say("Вітаємо у «Львівська Кава» ☕\nОберіть, що вас цікавить:");
+  cats();
+}
+
+/* ---------- Барбершоп: послуги, майстри й робочі години з демо-даних бота ---------- */
+function barber() {
+  const SV = [['Чоловіча стрижка', 60, 400, 10], ['Борода', 30, 200, 5], ['Стрижка + борода', 90, 550, 10]];
+  const HR = { 'Олег': [[600, 840], [900, 1200]], 'Денис': [[720, 1200]] };
+  const o = {}, hm = m => p2(Math.floor(m / 60)) + ':' + p2(m % 60);
+  const free = (w, t) => HR[w].some(([a, b]) => t >= a && t + o.s[1] + o.s[3] <= b);
+  const WD = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  function day() {
+    say('Оберіть дату:');
+    keys([1, 2, 3, 4].map(n => { const d = plus(n), l = `${dm(d)} ${WD[d.getDay()]}`; return [l, () => { o.d = l; time(); }]; }), 2);
+  }
+  function time() {
+    say('Вільний час:');
+    const who = o.w ? [o.w] : ['Олег', 'Денис'], r = [];
+    for (let t = 600; t < 1200; t += 30) { const w = who.find(x => free(x, t)); if (w) r.push([hm(t), () => { o.t = hm(t); o.m = w; name(); }]); }
+    keys(r, 4);
+  }
+  function name() { say("Як вас звати?"); ask("Ваше ім'я", n => { o.n = n; rem(); }); }
+  function rem() {
+    say('За скільки нагадати про візит?');
+    keys(['за 24 год', 'за 3 год', 'за 1 год', 'за 30 хв'].map(x => [x, () => { o.r = x; check(); }]), 2);
+  }
+  function check() {
+    say(`🧾 Перевірте запис:\n✂️ Послуга: ${o.s[0]} (≈ ${o.s[2]} ₴)\n👤 Майстер: ${o.m}\n🗓 Час: ${o.d}, ${o.t}\n🙍 Ім'я: ${o.n}\n⏰ Нагадування: ${o.r}`);
+    keys([['✅ Підтвердити', () => {
+      say(`✅ Запис №1 підтверджено.\nЧекаємо вас ${o.d} о ${o.t}!`);
+      say(`🆕 Запис №1: ${o.d}, ${o.t} · ${o.s[0]} · ${o.m}\n${o.n}`, 'owner'); again();
+    }], ['◀ Змінити час', day]], 2);
+  }
+  say('Вітаємо! 👋\nBarber Lab — запис онлайн за кілька кроків.\nОберіть послугу:');
+  keys(SV.map(s => [`${s[0]} · ${s[1]} хв · ${s[2]} ₴`, () => {
+    o.s = s; say('Оберіть майстра:');
+    keys([['Олег', () => { o.w = 'Олег'; day(); }], ['Денис', () => { o.w = 'Денис'; day(); }], ['🎲 Будь-який вільний', () => { o.w = null; day(); }]]);
+  }]));
+}
+
+/* ---------- Школа: скорочена анкета ---------- */
+function acro() {
+  const o = { days: [] }, D = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+  const pick = (q, list, cols, key, next) => { say(q); keys(list.map(x => [x, () => { o[key] = x; next(); }]), cols); };
+  const level = () => pick('Оцініть рівень фізичної підготовки:', ['Без досвіду', 'Початковий', 'Середній', 'Просунутий'], 2, 'lvl', () => { say('Оберіть бажані дні (можна кілька), потім натисніть «Далі»:'); days(); });
+  function days() {
+    keys([...D.map((d, i) => [o.days.includes(i) ? '✅ ' + d : d, () => { o.days = o.days.includes(i) ? o.days.filter(x => x !== i) : [...o.days, i].sort(); days(); }]),
+      ['Далі ➡️', () => { if (!o.days.length) { say('Оберіть хоча б один день:'); return days(); } say(o.days.map(i => D[i]).join(', '), 'me'); time(); }]], 4, true);
+  }
+  const time = () => pick('На яку годину вам підходить займатись?', ['16:00 - 17:00', '17:00 - 18:00', '18:00 - 19:00', '19:00 - 20:00'], 2, 't', () => pick('Оберіть формат тренування:', ['Група', 'Пів група'], 2, 'f', name));
+  function name() {
+    say("Як до вас звертатися?");
+    ask("Ваше ім'я", n => {
+      const s = `👤 Тип: ${o.who}\n🎂 Вік: ${o.age}\n💪 Рівень: ${o.lvl}\n📅 Дні: ${o.days.map(i => D[i]).join(', ')}\n🕒 Час: ${o.t}\n👥 Формат: ${o.f}`;
+      say('Перевірте вашу заявку:\n\n' + s);
+      keys([['✅ Підтвердити запис', () => {
+        say('✅ Дякуємо, ваша заявка прийнята!\n\nНаш менеджер зв’яжеться з вами найближчим часом.');
+        say(`🆕 Нова заявка #1\n${s}\n💬 Контакт: ${n}`, 'owner'); again();
+      }]]);
+    });
+  }
+  say('🤸 Вітаємо в Acro Academy!\n\nДля кого запис?');
+  keys([['👤 Для себе (дорослий)', () => { o.who = 'Для себе'; o.age = '18+'; level(); }],
+    ['🧒 Для дитини', () => { o.who = 'Для дитини'; pick('Оберіть вікову категорію дитини:', ['3-5 років', '6-9 років', '10-14 років', '15-17 років'], 2, 'age', level); }]]);
+}
+
+/* ---------- Підписка ---------- */
+function stars() {
+  const full = n => { const d = plus(n); return dm(d) + '.' + d.getFullYear(); };
+  function plans() {
+    say('Оберіть тариф:');
+    keys([['1 місяць · 250 ⭐', () => pay('1 місяць', 250, 30)], ['3 місяці · 650 ⭐', () => pay('3 місяці', 650, 90)]]);
+  }
+  function pay(t, st, d) {
+    say(`📦 ${t}\n⏳ Термін: ${d} дн.\n💰 Ціна: ${st} ⭐`);
+    keys([[`💳 Оплатити ${st} ⭐ (демо)`, () => {
+      say(`✅ Оплату враховано!\n📦 ${t}\nДоступ діє до: ${full(d)}\n\n🔗 Тут бот дає одноразове посилання на канал.`);
+      keys([['⏩ Перемотати час уперед', () => {
+        say(`⏰ Підписка закінчується через 3 дн. — ${full(d)}.\nПродовжте, щоб не втратити доступ до каналу.`);
+        say('🔴 Термін підписки минув, і бот прибрав вас з каналу. Поновити можна в один клік.');
+        keys([['🔄 Поновити підписку', plans]]);
+      }]]);
+    }], ['◀ Тарифи', plans]]);
+  }
+  say('Вітаємо! 👋\n\nЦе закритий канал за підпискою.\nОплата через Telegram Stars.');
+  keys([['💳 Оформити підписку', plans]]);
+}
+
+const BOTS = { kava: ['Львівська Кава', '☕', kava], barber: ['Barber Lab', '✂️', barber], acro: ['Acro Academy', '🤸', acro], stars: ['Закритий канал', '⭐', stars] };
+let now = 'kava';
+function start(id) {
+  now = id; log.replaceChildren(); lock();
+  $('bname').textContent = BOTS[id][0]; $('ava').textContent = BOTS[id][1];
+  document.querySelectorAll('[data-bot]').forEach(b => b.setAttribute('aria-pressed', b.dataset.bot === id));
+  BOTS[id][2]();
+}
+document.querySelectorAll('[data-bot]').forEach(b => b.onclick = () => start(b.dataset.bot));
+document.querySelectorAll('[data-try]').forEach(a => a.addEventListener('click', () => start(a.dataset.try)));
+$('again').onclick = () => start(now);
+start('kava');
+
+/* ---------- Конструктор заявки. Варіанти можна міняти тут ---------- */
+const BIZ = ["Кав'ярня чи ресторан", 'Салон чи барбершоп', 'Школа чи курси', 'Магазин', 'Закритий канал', 'Інше'];
+const FUN = ['Меню і кошик', 'Запис на час', 'Збір заявок', 'Нагадування клієнтам', 'Платна підписка', 'Сповіщення власнику', 'Адмін-панель', 'Статистика'];
+function chips(box, type, name, list) {
+  list.forEach(x => {
+    const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
+    i.type = type; i.name = name; i.value = x; s.textContent = x; l.append(i, s); box.append(l);
+  });
+}
+chips($('biz'), 'radio', 'biz', BIZ); chips($('fun'), 'checkbox', 'fun', FUN);
+function brief() {
+  const f = new FormData($('brief')), b = f.get('biz'), l = f.getAll('fun'), n = $('note').value.trim();
+  let t = 'Привіт, Владе! Хочу Telegram-бота.';
+  if (b) t += `\n\nБізнес: ${b}`;
+  if (l.length) t += `\n\nЩо має вміти:\n` + l.map(x => '• ' + x).join('\n');
+  if (n) t += `\n\nЩе важливо: ${n}`;
+  $('out').textContent = t;
+  $('send').href = 'https://t.me/NEMO_Frag?text=' + encodeURIComponent(t);
+}
+$('brief').addEventListener('input', brief);
+$('brief').addEventListener('submit', e => e.preventDefault());
+$('copy').onclick = async () => {
+  const t = $('out').textContent; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch {
+    // Запасний спосіб: сайт без https не має доступу до clipboard
+    const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch {} a.remove(); $('copy').focus();
+  }
+  $('st').textContent = ok ? 'Скопійовано. Тепер вставте текст у чат зі мною.' : 'Не вдалося скопіювати. Виділіть текст вручну.';
+};
+brief();
+</script>
+</body>
+</html>
