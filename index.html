@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Влад · Telegram-боти для малого бізнесу</title>
-<meta name="description" content="Роблю Telegram-ботів для малого бізнесу: замовлення, запис на час, збір заявок, платна підписка. Спробуйте чотири боти просто на сторінці.">
-<meta property="og:title" content="Влад · Telegram-боти для малого бізнесу">
+<title>NEMO Studio · Telegram-боти для малого бізнесу</title>
+<meta name="description" content="NEMO Studio робить Telegram-ботів для малого бізнесу: замовлення, запис на час, збір заявок, платна підписка. Спробуйте чотири боти просто на сторінці.">
+<meta property="og:title" content="NEMO Studio · Telegram-боти для малого бізнесу">
+<meta property="og:site_name" content="NEMO Studio">
 <meta property="og:description" content="Спробуйте чотири боти просто на сторінці.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6h24v16H14l-7 6v-6H4z' fill='%230b6b46'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,9 +126,9 @@ details ul { padding-top: 8px; }
 .site .body { flex: 1; gap: 14px; padding: 26px; }
 .site h3 { font-size: 21px; overflow-wrap: anywhere; }
 .site .btn { margin-top: auto; }
-.dudych { --c1: #14211d; --c2: #f3efe2; }
-.mirabell { --c1: #3b1830; --c2: #fdf0f3; }
-.frankovs { --c1: #3a1d10; --c2: #fff1e2; }
+.example-dudich { --c1: #14211d; --c2: #f3efe2; }
+.example-mirabell { --c1: #3b1830; --c2: #fdf0f3; }
+.example-frankovs { --c1: #3a1d10; --c2: #fff1e2; }
 
 /* ===== Конструктор заявки ===== */
 .build { background: var(--paper); }
@@ -155,6 +156,7 @@ textarea { width: 100%; min-height: 110px; padding: 14px; border: 1.5px solid va
 .steps span { color: var(--muted); }
 footer { background: var(--ink); color: #fff; padding-block: 72px 40px; }
 footer .wrap { display: grid; gap: 30px; }
+footer .brand { font: 700 18px Unbounded, sans-serif; }
 footer .links { display: flex; flex-wrap: wrap; gap: 14px 36px; font-size: 18px; }
 footer .links a { padding-block: 6px; text-underline-offset: 5px; overflow-wrap: anywhere; }
 footer .btn { justify-self: start; background: var(--sun); border-color: var(--sun); color: var(--ink); }
@@ -185,7 +187,7 @@ footer .btn { justify-self: start; background: var(--sun); border-color: var(--s
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#top">Влад</a>
+  <a class="logo" href="#top">NEMO Studio</a>
   <a class="opt" href="#projects">Проєкти</a>
   <a class="opt" href="#sites">Сайти</a>
   <a class="opt" href="#steps">Як працюю</a>
@@ -195,7 +197,7 @@ footer .btn { justify-self: start; background: var(--sun); border-color: var(--s
 <header class="wrap hero" id="top">
   <div class="hero-text">
     <h1>Telegram-боти, які <mark>приймають замовлення</mark> за вас</h1>
-    <p class="lead">Мене звати Влад. Я роблю ботів для малого бізнесу: замовлення для кав'ярні, запис у барбершоп, заявки для спортивної школи, платна підписка на канал.</p>
+    <p class="lead">Це NEMO Studio. Мене звати Влад, я роблю ботів для малого бізнесу: замовлення для кав'ярні, запис у барбершоп, заявки для спортивної школи, платна підписка на канал.</p>
     <div class="row">
       <a class="btn" href="#build">Зібрати свого бота</a>
       <a class="btn line" href="#projects">Подивитися проєкти</a>
@@ -345,31 +347,31 @@ footer .btn { justify-self: start; background: var(--sun); border-color: var(--s
     <p class="lead">Концепти сайтів для львівських закладів. Це не офіційні сторінки: замовлення та оплати на них не проводяться.</p>
   </div>
   <div class="sites">
-    <article class="site dudych">
-      <img src="demos/dudych/assets/ring-halo.svg" alt="Малюнок: каблучка із синім каменем" width="600" height="480" loading="lazy" onerror="this.onerror=null;this.src='demos/dudych/assets/fallback.svg'">
+    <article class="site example-dudich">
+      <img src="demos/example-dudich/assets/ring-halo.svg" alt="Малюнок: каблучка із синім каменем" width="600" height="480" loading="lazy" onerror="this.onerror=null;this.src='demos/example-dudich/assets/fallback.svg'">
       <div class="body">
         <span class="tag">Концепт</span>
-        <h3>Дудич</h3>
+        <h3>example dudich</h3>
         <p>Ювелір. Каталог із фільтрами, порівняння «до і після» та заявка на виріб чи ремонт.</p>
-        <a class="btn" href="/demos/dudych/">Відкрити вітрину</a>
+        <a class="btn" href="/demos/example-dudich/">Відкрити вітрину</a>
       </div>
     </article>
-    <article class="site mirabell">
-      <img src="demos/mirabell/assets/peonies.svg" alt="Малюнок: букет півоній" width="600" height="480" loading="lazy" onerror="this.onerror=null;this.src='demos/mirabell/assets/fallback.svg'">
+    <article class="site example-mirabell">
+      <img src="demos/example-mirabell/assets/peonies.svg" alt="Малюнок: букет півоній" width="600" height="480" loading="lazy" onerror="this.onerror=null;this.src='demos/example-mirabell/assets/fallback.svg'">
       <div class="body">
         <span class="tag">Концепт</span>
-        <h3>Mirabell_<wbr>Floral_<wbr>Studio</h3>
+        <h3>example mirabell</h3>
         <p>Магазин квітів. Підбір букета за приводом і бюджетом та форма доставки з листівкою.</p>
-        <a class="btn" href="/demos/mirabell/">Відкрити вітрину</a>
+        <a class="btn" href="/demos/example-mirabell/">Відкрити вітрину</a>
       </div>
     </article>
-    <article class="site frankovs">
-      <img src="demos/frankovs/assets/cake-3.svg" alt="Малюнок: триярусний торт" width="600" height="480" loading="lazy" onerror="this.onerror=null;this.src='demos/frankovs/assets/fallback.svg'">
+    <article class="site example-frankovs">
+      <img src="demos/example-frankovs/assets/cake-3.svg" alt="Малюнок: триярусний торт" width="600" height="480" loading="lazy" onerror="this.onerror=null;this.src='demos/example-frankovs/assets/fallback.svg'">
       <div class="body">
         <span class="tag">Концепт</span>
-        <h3>Frankov's tasty</h3>
+        <h3>example frankovs</h3>
         <p>Кондитерська. Каталог начинок, підказка ваги за кількістю гостей і бриф на торт.</p>
-        <a class="btn" href="/demos/frankovs/">Відкрити вітрину</a>
+        <a class="btn" href="/demos/example-frankovs/">Відкрити вітрину</a>
       </div>
     </article>
   </div>
@@ -407,6 +409,7 @@ footer .btn { justify-self: start; background: var(--sun); border-color: var(--s
 </main>
 
 <footer id="contact"><div class="wrap">
+  <b class="brand">NEMO Studio</b>
   <h2>Обговоримо вашого бота?</h2>
   <a class="btn" href="https://t.me/NEMO_Frag">Написати в Telegram</a>
   <div class="links">

@@ -239,7 +239,7 @@ def old_ring(clean):
 
 
 def dudych():
-    d = "dudych"
+    d = "example-dudich"
     save(d, "ring-solitaire", ring_solitaire(), defs=jdefs())
     save(d, "ring-halo", ring_halo(), defs=jdefs("silver", "#34456b"))
     save(d, "rings-pair", rings_pair(), defs=jdefs("rose", "#4f3f3c"))
@@ -357,7 +357,7 @@ G1, G2, G3 = ["#5f8a58", "#7fa776", "#45704a"], ["#8fae9b", "#a9c2b0", "#6d9079"
 
 
 def mirabell():
-    d = "mirabell"
+    d = "example-mirabell"
     B = {
         "tulips": (3, [("tulip", "#f2b632"), ("tulip", "#ee7f5a"), ("tulip", "#f7d977")], G3, "#f3ead8", "#d9743f", "#f5dcc2"),
         "daisies": (11, [("daisy", "#ffffff"), ("daisy", "#fff6df"), ("berry", "#e8c23a")], G1, "#c9b08c", "#4d7a55", "#d5e3cf"),
@@ -517,7 +517,7 @@ def cake(tiers, main, deco, seed=2):
 
 
 def frankovs():
-    d = "frankovs"
+    d = "example-frankovs"
     save(d, "raspberry", slice_("#f1d9a6", "#fff7ee", "#c22750", "#fbe4e6", 1, g_berries("#c11f3a")), defs=cbg("#e9c6c9"))
     save(d, "chocolate", slice_("#5a2f1b", "#f3dfc8", "#8c1c33", "#3a1d10", 2, g_choc), defs=cbg("#d9bfa9"))
     save(d, "caramel", slice_("#e2b877", "#fdf1dc", "#b86a22", "#c98a3c", 3, g_nuts), defs=cbg("#ecd3aa"))

@@ -26,7 +26,7 @@ PAGE = """<!DOCTYPE html>
 <div class="head">
   <div class="notice">Демо-вітрина / концепт — замовлення та оплати не проводяться</div>
   <nav><div class="wrap">
-    <a class="logo" href="#top">{logo}</a>
+    <a class="logo" href="#top">{name}</a>
     <a class="opt" href="#catalog">Каталог</a>
     {nav}
     <a class="opt" href="#steps">Як працюємо</a>
@@ -63,7 +63,7 @@ PAGE = """<!DOCTYPE html>
 
 <footer><div class="wrap">
   <h2>Це концепт, а не офіційний сайт</h2>
-  <p>Сторінку зробив Влад, щоб показати, яким може бути сайт закладу. Товари, ціни, умови й малюнки тут лише для прикладу. Якщо ви власник і не хочете її тут бачити, напишіть, і ми видалимо на перше прохання.</p>
+  <p>Сторінку зробив Влад, NEMO Studio, щоб показати, яким може бути сайт закладу. Товари, ціни, умови й малюнки тут лише для прикладу. Якщо ви власник і не хочете її тут бачити, напишіть, і ми видалимо на перше прохання.</p>
   <div class="row"><a class="btn" href="https://t.me/NEMO_Frag" target="_blank" rel="noopener">Написати @NEMO_Frag</a><a class="btn line" href="../../#sites">Інші демо</a></div>
 </div></footer>
 <script src="../_shared/demo.js"></script>
@@ -95,14 +95,13 @@ def steps(*xs):
 
 def build(slug, **k):
     k.setdefault("css", "")
-    k["logo"] = k["name"].replace("_", "_<wbr>")  # дозволяє гарний перенос на телефоні
     k["q"] = quote(k.pop("maps"))
     (ROOT / slug / "index.html").write_text(PAGE.format(**k), encoding="utf-8", newline="\n")
 
 
-# ================================================================ Дудич
+# ================================================================ example dudich
 build(
-    "dudych", name="Дудич", c1="#14211d", c2="#f3efe2", accent="#e9b949", ico="14211d", ico2="e9b949",
+    "example-dudich", name="example dudich", c1="#14211d", c2="#f3efe2", accent="#e9b949", ico="14211d", ico2="e9b949",
     addr="вул. Щирецька, 36, Львів", maps="вул. Щирецька, 36, Львів", cta="Скласти заявку",
     h1="Прикраси й ремонт, які <mark>легко обрати</mark> ще до візиту",
     lead="Концепт сайту для ювеліра: каталог з фільтрами, приклад «до і після» та заявка, з якої одразу зрозуміло, що потрібно.",
@@ -181,7 +180,7 @@ $('x').oninput = e => $('cmp').style.setProperty('--x', e.target.value + '%');
 chips($('type'), 'type', ['Каблучка', 'Сережки', 'Підвіска', 'Ремонт', 'Інше']);
 chips($('metal'), 'metal', ['Жовте золото', 'Біле золото', 'Рожеве золото', 'Срібло', 'Ще не знаю']);
 chips($('budget'), 'budget', ['до 5 000 грн', '5 000–15 000 грн', '15 000+ грн', 'Порадьте']);
-const upd = brief('Дудич', () => {
+const upd = brief('example dudich', () => {
   const f = new FormData($('brief')), lines = [], missing = [];
   $('picked').hidden = !picked; $('pname').textContent = picked ? 'Обрано: ' + picked : '';
   if (picked) lines.push('Зацікавило: ' + picked);
@@ -192,9 +191,9 @@ const upd = brief('Дудич', () => {
 });
 $('unpick').onclick = () => { picked = null; upd(); };""")
 
-# ================================================================ Mirabell
+# ================================================================ example mirabell
 build(
-    "mirabell", name="Mirabell_Floral_Studio", c1="#3b1830", c2="#fdf0f3", accent="#f6b7c6", ico="3b1830", ico2="f6b7c6",
+    "example-mirabell", name="example mirabell", c1="#3b1830", c2="#fdf0f3", accent="#f6b7c6", ico="3b1830", ico2="f6b7c6",
     addr="вул. Івана Виговського, 100, Львів", maps="вул. Івана Виговського, 100, Львів", cta="Замовити букет",
     h1="Букет під <mark>привід і бюджет</mark> за хвилину",
     lead="Концепт сайту для магазину квітів: два фільтри замість довгого листування і форма, що збирає все потрібне для доставки.",
@@ -258,7 +257,7 @@ show();
 ITEMS.forEach(i => $('item').append(el('option', { textContent: i[1], value: i[1] })));
 chips($('way'), 'way', ['Доставка', 'Самовивіз'], 'Доставка');
 $('date').min = iso(0);
-const upd = brief('Mirabell_Floral_Studio', () => {
+const upd = brief('example mirabell', () => {
   const f = new FormData($('brief')), g = k => (f.get(k) || '').trim(), lines = ['Букет: ' + (g('item') || 'порадьте мені')], missing = [];
   const ship = g('way') === 'Доставка', okDate = g('date') && g('date') >= $('date').min;
   okDate ? lines.push('Дата: ' + nice(g('date'))) : missing.push(g('date') ? 'майбутню дату' : 'дату');
@@ -271,9 +270,9 @@ const upd = brief('Mirabell_Floral_Studio', () => {
   return { lines, missing };
 });""")
 
-# ================================================================ Frankov's tasty
+# ================================================================ example frankovs
 build(
-    "frankovs", name="Frankov's tasty", c1="#3a1d10", c2="#fff1e2", accent="#f4a9a0", ico="3a1d10", ico2="f4a9a0",
+    "example-frankovs", name="example frankovs", c1="#3a1d10", c2="#fff1e2", accent="#f4a9a0", ico="3a1d10", ico2="f4a9a0",
     addr="вул. Угорська, 14Е, Львів", maps="вул. Угорська, 14Е, Львів", cta="Розрахувати торт",
     h1="Торт на свято: <mark>вага, начинка й декор</mark> без довгого листування",
     lead="Концепт сайту для кондитерської: клієнт вказує кількість гостей, а сторінка підказує вагу та складає бриф для кондитера.",
@@ -341,7 +340,7 @@ $('date').min = iso(3);
 $('grange').oninput = () => { $('guests').value = $('grange').value; };
 $('guests').oninput = () => { $('grange').value = $('guests').value; };
 $('tiers').addEventListener('change', () => { own = true; });
-const upd = brief("Frankov's tasty", () => {
+const upd = brief("example frankovs", () => {
   const i = ITEMS.find(x => x[2] === $('item').value), isCake = i[0] === 'Начинки', kg = i[5] === 'кг';
   const n = Math.min(200, Math.max(0, Math.floor(+$('guests').value || 0)));
   // 150 г на гостя з округленням до 0,5 кг; штучні десерти: по одному на гостя
@@ -360,4 +359,21 @@ const upd = brief("Frankov's tasty", () => {
   if ($('cake').getAttribute('src') !== src) $('cake').src = src;
   return { lines, missing };
 });""")
+# ================================================================ Старі адреси
+# Перехід зі старих посилань на нові, щоб вони не ламалися.
+MOVED = """<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0; url=/demos/{new}/">
+<title>Сторінка переїхала</title>
+</head>
+<body><p>Демо-вітрина переїхала: <a href="/demos/{new}/">відкрити нову адресу</a></p></body>
+</html>
+"""
+for old, new in (("dudych", "example-dudich"), ("mirabell", "example-mirabell"), ("frankovs", "example-frankovs")):
+    (ROOT / old).mkdir(exist_ok=True)
+    (ROOT / old / "index.html").write_text(MOVED.format(new=new), encoding="utf-8", newline="\n")
 print("ok")
